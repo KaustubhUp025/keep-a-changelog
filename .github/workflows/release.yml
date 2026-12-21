@@ -40,7 +40,7 @@ concurrency:
 
 jobs:
   plan:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     outputs:
       changes: ${{ steps.plan.outputs.changes }}
     steps:
@@ -65,7 +65,7 @@ jobs:
   apply:
     needs: plan
     if: needs.plan.outputs.changes == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     # Required reviewers on this environment pause the job for manual approval.
     # Review the plan from the previous job, then approve or reject.
     environment: release
